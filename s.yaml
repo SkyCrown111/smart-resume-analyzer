@@ -1,0 +1,41 @@
+edition: 1.0.0
+name: smart-resume-analyzer
+access: default
+
+vars:
+  region: cn-hangzhou
+
+services:
+  resume-analyzer:
+    component: fc
+    props:
+      region: ${vars.region}
+      service:
+        name: resume-analyzer-service
+        description: 智能简历分析服务
+        internetAccess: true
+      function:
+        name: resume-analyzer-func
+        description: 简历解析与分析函数
+        runtime: python3.10
+        codeUri: ./backend
+        handler: index.handler
+        memorySize: 512
+        timeout: 60
+        environmentVariables:
+          AI_API_KEY: ${env.AI_API_KEY}
+          AI_BASE_URL: https://dashscope.aliyuncs.com/compatible-mode/v1
+          AI_MODEL: qwen-plus
+          REDIS_HOST: ${env.REDIS_HOST}
+          REDIS_PORT: ${env.REDIS_PORT}
+          REDIS_DB: 0
+      triggers:
+        - name: httpTrigger
+          type: http
+          config:
+            authType: anonymous
+            methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE

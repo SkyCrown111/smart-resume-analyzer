@@ -1,0 +1,12 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+python-multipart==0.0.6
+pypdf2==3.0.1
+pdfplumber==0.10.3
+openai==1.12.0
+redis==5.0.1
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+jieba==0.42.1
+httpx==0.26.0
